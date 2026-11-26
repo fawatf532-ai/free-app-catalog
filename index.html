@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Каталог open-source проектов GitHub с автоматическим переводом описаний на русский">
+  <meta name="theme-color" content="#0b1020">
+  <title>GitHub Projects — каталог проектов</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="GitHub Projects">
+      <span class="brand-icon">GH</span>
+      <span>GitHub<span class="brand-muted">Projects</span></span>
+    </a>
+    <a class="github-button" href="https://github.com/explore" target="_blank" rel="noopener noreferrer">Исследовать GitHub <span>↗</span></a>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="eyebrow"><span class="pulse"></span> КАТАЛОГ OPEN-SOURCE</div>
+      <h1>Открывай проекты.<br><span>Создавай новое.</span></h1>
+      <p class="hero-description">Находи интересные репозитории GitHub. Описания проектов автоматически переводятся на русский язык.</p>
+
+      <form class="search" id="search-form">
+        <span class="search-symbol" aria-hidden="true">⌕</span>
+        <input id="search-input" type="search" placeholder="Поиск: нейросети, игры, python, react…" autocomplete="off">
+        <button type="submit">Найти проекты</button>
+      </form>
+      <div class="popular-searches">
+        <span>Популярные темы</span>
+        <button type="button" data-query="machine learning">Машинное обучение</button>
+        <button type="button" data-query="web framework">Веб-разработка</button>
+        <button type="button" data-query="developer tools">Инструменты разработчика</button>
+      </div>
+    </section>
+
+    <section class="catalog">
+      <div class="section-title">
+        <div><div class="eyebrow">ПОДБОРКА СООБЩЕСТВА</div><h2>Проекты GitHub</h2></div>
+        <span id="result-count" class="result-count">Загрузка…</span>
+      </div>
+
+      <section class="filters-panel" aria-label="Расширенные фильтры">
+        <div class="filters-heading">
+          <div>
+            <h3>Фильтры поиска</h3>
+            <p>Уточните параметры, чтобы найти подходящие репозитории</p>
+          </div>
+          <button id="reset-button" class="reset-button" type="button">Сбросить всё</button>
+        </div>
+
+        <div class="toolbar">
+          <label class="filter-label">Язык программирования
+            <select id="language-filter" class="advanced-filter">
+              <option value="">Все языки</option>
+              <option>JavaScript</option><option>TypeScript</option><option>Python</option>
+              <option>Java</option><option>Go</option><option>Rust</option>
+              <option>C++</option><option>PHP</option><option>Ruby</option><option>C#</option>
+              <option>Swift</option><option>Kotlin</option><option>Dart</option><option>Shell</option>
+              <option>HTML</option><option>CSS</option><option>Jupyter Notebook</option>
+            </select>
+          </label>
+
+          <label class="filter-label">Звёзды от
+            <input id="stars-min-filter" class="filter-input advanced-filter" type="number" min="0" placeholder="Например, 100">
+          </label>
+          <label class="filter-label">Звёзды до
+            <input id="stars-max-filter" class="filter-input advanced-filter" type="number" min="0" placeholder="Без ограничения">
+          </label>
+          <label class="filter-label">Форки от
+            <input id="forks-filter" class="filter-input advanced-filter" type="number" min="0" placeholder="Например, 10">
+          </label>
+
+          <label class="filter-label">Тема / Topic
+            <input id="topic-filter" class="filter-input advanced-filter" type="text" maxlength="50" placeholder="Например, machine-learning">
+          </label>
+          <label class="filter-label">Лицензия
+            <select id="license-filter" class="advanced-filter">
+              <option value="">Любая лицензия</option>
+              <option value="mit">MIT</option>
+              <option value="apache-2.0">Apache 2.0</option>
+              <option value="gpl-3.0">GNU GPL v3</option>
+              <option value="bsd-3-clause">BSD 3-Clause</option>
+              <option value="bsd-2-clause">BSD 2-Clause</option>
+              <option value="mpl-2.0">Mozilla Public License 2.0</option>
+              <option value="unlicense">The Unlicense</option>
+            </select>
+          </label>
+
+          <label class="filter-label">Обновлялся
+            <select id="updated-filter" class="advanced-filter">
+              <option value="">За всё время</option>
+              <option value="7">За последнюю неделю</option>
+              <option value="30">За последний месяц</option>
+              <option value="90">За последние 3 месяца</option>
+              <option value="365">За последний год</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="filter-bottom">
+          <div class="sort-controls">
+            <label class="filter-label">Сортировать по
+              <select id="sort-filter" class="advanced-filter">
+                <option value="stars">Популярности</option>
+                <option value="updated">Дате обновления</option>
+                <option value="forks">Количеству форков</option>
+                <option value="help-wanted-issues">Задачам для новичков</option>
+              </select>
+            </label>
+            <label class="filter-label">Порядок
+              <select id="order-filter" class="advanced-filter">
+                <option value="desc">По убыванию</option>
+                <option value="asc">По возрастанию</option>
+              </select>
+            </label>
+          </div>
+          <label class="archive-toggle">
+            <input id="archived-filter" class="advanced-filter" type="checkbox">
+            <span>Включать архивные репозитории</span>
+          </label>
+        </div>
+        <div id="active-filters" class="active-filters" aria-live="polite"></div>
+      </section>
+
+      <div id="status" class="status" role="status" aria-live="polite">Получаем проекты GitHub…</div>
+      <div id="project-grid" class="project-grid"></div>
+      <div class="load-more-wrap"><button id="load-more" class="load-more" type="button" hidden>Показать ещё</button></div>
+      <p class="footnote">Проекты и статистика загружаются из GitHub. Описания переводятся на русский автоматически с резервным сервисом перевода; готовые переводы сохраняются в вашем браузере.</p>
+    </section>
+  </main>
+
+  <footer><strong>GitHub Projects</strong><span>Неофициальный каталог публичных репозиториев GitHub</span></footer>
+</body>
+</html>
